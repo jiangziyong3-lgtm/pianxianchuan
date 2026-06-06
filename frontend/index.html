@@ -62,6 +62,7 @@
     padding: 16px 20px;
     text-align: center;
     flex-shrink: 0;
+    position: relative;
   }
   .header h1 {
     font-size: 28px;
@@ -88,36 +89,29 @@
     display: inline-block;
   }
 
-  /* ===== API Key 区域 ===== */
-  .apikey-bar {
+  /* 齿轮设置按钮 */
+  .gear-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.12);
+    color: #FFF;
+    font-size: 22px;
+    cursor: pointer;
     display: flex;
-    gap: 10px;
-    padding: 10px 16px;
-    background: #FFF0E0;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
     align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.3s;
+    line-height: 1;
   }
-  .apikey-bar label {
-    font-size: 17px;
-    white-space: nowrap;
-    font-weight: 600;
-    color: #6B3A2A;
+  .gear-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: rotate(45deg);
   }
-  .apikey-bar input {
-    flex: 1;
-    font-size: 16px;
-    padding: 10px 14px;
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    background: var(--input-bg);
-    outline: none;
-    min-width: 0;
-    font-family: monospace;
-    transition: border-color 0.2s;
-  }
-  .apikey-bar input:focus { border-color: var(--btn); }
-  .apikey-bar input::placeholder { font-family: inherit; font-size: 15px; }
 
   /* ===== 聊天区域 ===== */
   .chat-area {
@@ -275,6 +269,130 @@
     box-shadow: none;
   }
 
+  /* ===== 设置弹窗遮罩 ===== */
+  .settings-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 16px;
+  }
+  .settings-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 设置弹窗卡片 */
+  .settings-modal {
+    background: #FFFBF5;
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+    transform: translateY(24px);
+    transition: transform 0.3s ease;
+    border: 2px solid var(--border);
+  }
+  .settings-overlay.open .settings-modal {
+    transform: translateY(0);
+  }
+
+  .settings-modal h2 {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 22px;
+    color: #3D2B1F;
+  }
+
+  .settings-section {
+    margin-bottom: 18px;
+  }
+  .settings-section label {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #6B3A2A;
+  }
+  .settings-section input {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    outline: none;
+    font-family: monospace;
+    transition: border-color 0.2s;
+  }
+  .settings-section input:focus { border-color: var(--btn); }
+  .settings-section input::placeholder { font-family: inherit; font-size: 15px; }
+
+  .settings-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  .settings-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 20px;
+    font-family: inherit;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .settings-btn:active { transform: scale(0.97); }
+
+  .btn-warning {
+    background: #FFF8F0;
+    color: #E65100;
+    border: 2px solid #FFCC80;
+  }
+  .btn-warning:hover { background: #FFE8CC; }
+
+  .btn-danger {
+    background: #FFF5F5;
+    color: #C62828;
+    border: 2px solid #EF9A9A;
+  }
+  .btn-danger:hover { background: #FFE4E4; }
+
+  .btn-primary {
+    background: var(--btn);
+    color: var(--btn-text);
+    box-shadow: 0 3px 10px rgba(184, 101, 46, 0.25);
+  }
+  .btn-primary:hover { background: var(--btn-hover); }
+
+  .settings-hint {
+    font-size: 14px;
+    color: var(--subtle);
+    margin-top: 6px;
+    padding-left: 4px;
+    line-height: 1.5;
+  }
+
+  .settings-stats {
+    text-align: center;
+    font-size: 15px;
+    color: var(--subtle);
+    margin-bottom: 8px;
+  }
+
   /* ===== 响应式 ===== */
   @media (max-width: 480px) {
     body { padding: 0; }
@@ -283,6 +401,8 @@
     .header h1 { font-size: 24px; }
     .msg .bubble { font-size: 18px; }
     .input-area textarea { font-size: 18px; }
+    .settings-modal { padding: 22px 16px; border-radius: 16px; }
+    .gear-btn { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 20px; }
   }
 </style>
 </head>
@@ -291,25 +411,15 @@
 <div class="app">
   <!-- 顶部标题 -->
   <div class="header">
+    <button class="gear-btn" id="gearBtn" title="设置">⚙️</button>
     <h1>📻 谝闲传</h1>
     <div class="subtitle">陕西老李在线陪谝</div>
     <div class="status"><span class="dot"></span> 老李在屋里哩，随时能谝</div>
   </div>
 
-  <!-- API Key -->
-  <div class="apikey-bar">
-    <label for="apikey">🔑 Key</label>
-    <input
-      id="apikey"
-      type="password"
-      placeholder="粘贴你滴 DeepSeek API Key…"
-      autocomplete="off"
-    >
-  </div>
-
   <!-- 聊天区 -->
   <div class="chat-area" id="chatArea">
-    <div class="msg bot">
+    <div class="msg bot" id="welcomeMsg">
       <div class="avatar">👴</div>
       <div>
         <div class="bubble">哎！来咧？额是老李，制一阵正闲滴么事，奏想寻个人谝一哈。你今儿咋样嘛？</div>
@@ -328,24 +438,196 @@
     ></textarea>
     <button id="sendBtn" title="发送">➤</button>
   </div>
+
+  <!-- 设置弹窗 -->
+  <div class="settings-overlay" id="settingsOverlay">
+    <div class="settings-modal">
+      <h2>⚙️ 设置</h2>
+
+      <div class="settings-section">
+        <label for="settingsApikey">🔑 API Key</label>
+        <input
+          id="settingsApikey"
+          type="password"
+          placeholder="粘贴你滴 DeepSeek API Key…"
+          autocomplete="off"
+        >
+        <p class="settings-hint">Key 只存你浏览器里，嫑担心泄露</p>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <div class="settings-stats" id="settingsStats"></div>
+
+      <div class="settings-section">
+        <button class="settings-btn btn-warning" id="clearChatBtn">
+          🗑️ 清除聊天记录
+        </button>
+        <p class="settings-hint">清空所有聊天记录，当前对话会消失。建议偶尔清理，保持老李脑子清醒。</p>
+      </div>
+
+      <div class="settings-section">
+        <button class="settings-btn btn-danger" id="clearMemoryBtn">
+          🧹 清除长期记忆
+        </button>
+        <p class="settings-hint">清空老李对你的记忆（基本信息、性格、喜好等）。清空后老李会像第一次见你一样。</p>
+      </div>
+
+      <div class="settings-divider"></div>
+
+      <button class="settings-btn btn-primary" id="closeSettingsBtn">关闭设置</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const chatArea  = document.getElementById("chatArea");
-const inputEl   = document.getElementById("messageInput");
-const sendBtn   = document.getElementById("sendBtn");
-const apikeyEl  = document.getElementById("apikey");
-const API_URL   = "http://localhost:3000/chat";
+// ===== DOM 元素 =====
+const chatArea    = document.getElementById("chatArea");
+const inputEl     = document.getElementById("messageInput");
+const sendBtn     = document.getElementById("sendBtn");
+const welcomeMsg  = document.getElementById("welcomeMsg");
 
-let isSending = false;
+// 设置相关
+const gearBtn         = document.getElementById("gearBtn");
+const settingsOverlay = document.getElementById("settingsOverlay");
+const settingsApikey  = document.getElementById("settingsApikey");
+const clearChatBtn    = document.getElementById("clearChatBtn");
+const clearMemoryBtn  = document.getElementById("clearMemoryBtn");
+const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+const settingsStats   = document.getElementById("settingsStats");
 
-// 自动调整输入框高度
+const API_URL = "http://localhost:3000";
+const AK_KEY  = "shaanxi_apikey";
+
+// ===== 状态 =====
+let chatMessages = [];   // { role: "user"|"assistant", content, timestamp }
+let isSending    = false;
+
+// ===== 初始化 =====
+async function init() {
+  // 加载 API Key
+  settingsApikey.value = localStorage.getItem(AK_KEY) || "";
+  settingsApikey.addEventListener("input", () => {
+    localStorage.setItem(AK_KEY, settingsApikey.value.trim());
+  });
+
+  // 加载聊天记录和长期记忆
+  await loadHistory();
+
+  // 更新设置页统计
+  updateSettingsStats();
+
+  inputEl.focus();
+}
+
+async function loadHistory() {
+  try {
+    const resp = await fetch(API_URL + "/memory");
+    if (!resp.ok) return;
+
+    const data = await resp.json();
+    if (data.chatHistory && data.chatHistory.length > 0) {
+      chatMessages = data.chatHistory;
+      // 清除欢迎消息和默认内容
+      chatArea.innerHTML = "";
+      for (const msg of chatMessages) {
+        const role = msg.role === "user" ? "user" : "bot";
+        renderMessage(role, msg.content, msg.timestamp);
+      }
+      scrollToBottom();
+    }
+  } catch (e) {
+    // 后端没启动，保留欢迎消息
+    console.log("后端没连上，聊天记录加载不了");
+  }
+}
+
+function updateSettingsStats() {
+  const count = chatMessages.length;
+  if (count > 0) {
+    settingsStats.textContent = `📝 当前存储了 ${count} 条聊天记录（${Math.floor(count / 2)} 轮对话）`;
+  } else {
+    settingsStats.textContent = "📝 还没有聊天记录";
+  }
+}
+
+// ===== 设置弹窗 =====
+gearBtn.addEventListener("click", () => {
+  updateSettingsStats();
+  settingsOverlay.classList.add("open");
+});
+
+function closeSettings() {
+  settingsOverlay.classList.remove("open");
+}
+
+closeSettingsBtn.addEventListener("click", closeSettings);
+
+settingsOverlay.addEventListener("click", (e) => {
+  if (e.target === settingsOverlay) closeSettings();
+});
+
+// ESC 关闭设置
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && settingsOverlay.classList.contains("open")) {
+    closeSettings();
+  }
+});
+
+// 清除聊天记录
+clearChatBtn.addEventListener("click", async () => {
+  if (!confirm("确定要清除所有聊天记录吗？\n\n制一清，当前对话可就莫有咧！")) return;
+
+  try {
+    await fetch(API_URL + "/memory/chat", { method: "DELETE" });
+  } catch (e) {
+    // 后端不在也无所谓，前端清
+  }
+
+  chatMessages = [];
+  chatArea.innerHTML = "";
+  // 恢复欢迎消息
+  const div = document.createElement("div");
+  div.className = "msg bot";
+  div.id = "welcomeMsg";
+  div.innerHTML = `
+    <div class="avatar">👴</div>
+    <div>
+      <div class="bubble">哎！来咧？额是老李，制一阵正闲滴么事，奏想寻个人谝一哈。你今儿咋样嘛？</div>
+      <div class="time">刚刚</div>
+    </div>
+  `;
+  chatArea.appendChild(div);
+
+  updateSettingsStats();
+  closeSettings();
+});
+
+// 清除长期记忆
+clearMemoryBtn.addEventListener("click", async () => {
+  if (!confirm("确定要清除长期记忆吗？\n\n清空后老李会忘掉关于你的所有信息（名字、性格、喜好等）！")) return;
+
+  try {
+    const resp = await fetch(API_URL + "/memory/user", { method: "DELETE" });
+    if (resp.ok) {
+      alert("长期记忆已清空！老李现在啥也不记得咧。");
+    } else {
+      alert("清除失败，后端可能么启动。");
+    }
+  } catch (e) {
+    alert("清除失败，后端么连上。");
+  }
+
+  closeSettings();
+});
+
+// ===== 自动调整输入框高度 =====
 inputEl.addEventListener("input", () => {
   inputEl.style.height = "auto";
   inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + "px";
 });
 
-// 回车发送
+// ===== 回车发送 =====
 inputEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) {
     e.preventDefault();
@@ -355,23 +637,20 @@ inputEl.addEventListener("keydown", (e) => {
 
 sendBtn.addEventListener("click", sendMessage);
 
-// 保存/恢复 API Key
-const AK_KEY = "shaanxi_apikey";
-apikeyEl.value = localStorage.getItem(AK_KEY) || "";
-apikeyEl.addEventListener("input", () => {
-  localStorage.setItem(AK_KEY, apikeyEl.value.trim());
-});
-
 // ===== 核心：发送消息 =====
 async function sendMessage() {
   const message = inputEl.value.trim();
-  const apiKey  = apikeyEl.value.trim();
+  const apiKey  = settingsApikey.value.trim();
 
   if (!message || isSending) return;
+
   if (!apiKey) {
-    inputEl.placeholder = "先填上边滴 API Key 嘛！";
+    // 没填 Key，打开设置让用户填
+    settingsOverlay.classList.add("open");
+    settingsApikey.focus();
+    inputEl.placeholder = "先在设置里填上 API Key 嘛！";
     inputEl.value = "";
-    setTimeout(() => { inputEl.placeholder = "给老李社个啥…"; }, 2000);
+    setTimeout(() => { inputEl.placeholder = "给老李社个啥…"; }, 2500);
     return;
   }
 
@@ -382,33 +661,43 @@ async function sendMessage() {
   inputEl.style.height = "auto";
 
   // 显示用户消息
-  addMessage("user", message);
+  renderMessage("user", message);
   scrollToBottom();
 
-  // 显示打字动画
+  // 打字动画
   const typingEl = showTyping();
   scrollToBottom();
 
   try {
-    const resp = await fetch(API_URL, {
+    // 发送给后端（带上历史记录，但不包含刚才添加的这条用户消息）
+    const historyToSend = chatMessages.slice(); // 当前消息还没加进去
+
+    const resp = await fetch(API_URL + "/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, apiKey }),
+      body: JSON.stringify({
+        message,
+        apiKey,
+        history: historyToSend,
+      }),
     });
 
     const data = await resp.json();
-
-    // 移除打字动画
     typingEl.remove();
 
     if (!resp.ok) {
-      addMessage("bot", "哎，出咧点麻达…" + (data.error || "服务器么连上"));
+      renderMessage("bot", "哎，出咧点麻达…" + (data.error || "服务器么连上"));
     } else {
-      addMessage("bot", data.reply);
+      // 保存到本地记录
+      const now = new Date().toISOString();
+      chatMessages.push({ role: "user", content: message, timestamp: now });
+      chatMessages.push({ role: "assistant", content: data.reply, timestamp: now });
+
+      renderMessage("bot", data.reply);
     }
   } catch (err) {
     typingEl.remove();
-    addMessage("bot", "哎，制网不行嘛，么连上服务器。你看一哈后端跑着么？");
+    renderMessage("bot", "哎，制网不行嘛，么连上服务器。你看一哈后端跑着么？");
   }
 
   isSending = false;
@@ -417,10 +706,12 @@ async function sendMessage() {
   inputEl.focus();
 }
 
-// ===== 添加消息到聊天区 =====
-function addMessage(role, text) {
+// ===== 渲染消息到聊天区 =====
+function renderMessage(role, text, timestamp) {
   const isUser = role === "user";
-  const time = new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+  const timeStr = timestamp
+    ? new Date(timestamp).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })
+    : new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
 
   const div = document.createElement("div");
   div.className = `msg ${isUser ? "user" : "bot"}`;
@@ -428,7 +719,7 @@ function addMessage(role, text) {
     <div class="avatar">${isUser ? "🧓" : "👴"}</div>
     <div>
       <div class="bubble">${escapeHtml(text)}</div>
-      <div class="time">${time}</div>
+      <div class="time">${timeStr}</div>
     </div>
   `;
 
@@ -461,8 +752,8 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
-// 自动 focus 输入框
-inputEl.focus();
+// ===== 启动 =====
+init();
 </script>
 </body>
 </html>
